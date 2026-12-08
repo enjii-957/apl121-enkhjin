@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="APL121 БД2 - Оюутны дүнгийн систем"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value="Үндсэн цэс, оноогоор эрэмбэлэх (bubble sort), ID-аар хайх алгоритм. Flowgorithm-д struct байхгүй тул ids, scores гэсэн зэрэгцээ массиваар дүрслэв."/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <comment text="Flowgorithm-д struct байхгүй тул Student-ийн ID, оноог 2 зэрэгцээ массиваар дүрслэв"/>
+            <declare name="ids" type="Integer" array="True" size="50"/>
+            <declare name="scores" type="Real" array="True" size="50"/>
+            <declare name="count, choice, newId, target, idx, i" type="Integer" array="False" size=""/>
+            <declare name="newScore" type="Real" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <do expression="choice != 0">
+                <output expression="&quot;=== ОЮУТНЫ ДҮНГИЙН СИСТЕМ ===&quot;" newline="True"/>
+                <output expression="&quot;1. Бүртгэх  2. Харах  3. ID-аар хайх  4. Эрэмбэлэх  0. Гарах&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <if expression="count &gt;= 50">
+                            <then>
+                                <output expression="&quot;Массив дүүрсэн&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;ID:&quot;" newline="True"/>
+                                <input variable="newId"/>
+                                <if expression="FindIndex(ids, count, newId) != -1">
+                                    <then>
+                                        <output expression="&quot;Энэ ID бүртгэгдсэн байна&quot;" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;Оноо (0-100):&quot;" newline="True"/>
+                                        <input variable="newScore"/>
+                                        <assign variable="ids[count]" expression="newId"/>
+                                        <assign variable="scores[count]" expression="newScore"/>
+                                        <assign variable="count" expression="count + 1"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                    <output expression="ids[i] &amp; &quot; | &quot; &amp; scores[i]" newline="True"/>
+                                </for>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <output expression="&quot;Хайх ID:&quot;" newline="True"/>
+                                        <input variable="target"/>
+                                        <assign variable="idx" expression="FindIndex(ids, count, target)"/>
+                                        <if expression="idx == -1">
+                                            <then>
+                                                <output expression="&quot;Оюутан олдсонгүй&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Олдсон: &quot; &amp; ids[idx] &amp; &quot; | &quot; &amp; scores[idx]" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <call expression="SortByScoreDesc(ids, scores, count)"/>
+                                                <output expression="&quot;Оноогоор буурахаар эрэмбэлэгдлээ&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="choice != 0">
+                                                    <then>
+                                                        <output expression="&quot;0-4 хооронд сонголт хийнэ үү&quot;" newline="True"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+            <output expression="&quot;Программаас гарлаа&quot;" newline="True"/>
+        </body>
+    </function>
+    <function name="FindIndex" type="Integer" variable="result">
+        <parameters>
+            <parameter name="ids" type="Integer" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+            <parameter name="target" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Шугаман хайлт: олдвол индекс, олдохгүй бол -1"/>
+            <declare name="result, i" type="Integer" array="False" size=""/>
+            <assign variable="result" expression="-1"/>
+            <assign variable="i" expression="0"/>
+            <while expression="i &lt; count &amp;&amp; result == -1">
+                <if expression="ids[i] == target">
+                    <then>
+                        <assign variable="result" expression="i"/>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="i" expression="i + 1"/>
+            </while>
+        </body>
+    </function>
+    <function name="SortByScoreDesc" type="None" variable="">
+        <parameters>
+            <parameter name="ids" type="Integer" array="True"/>
+            <parameter name="scores" type="Real" array="True"/>
+            <parameter name="count" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <comment text="Bubble sort: оноогоор ихээс бага руу. ID-г хамт солино"/>
+            <declare name="i, j, tempId" type="Integer" array="False" size=""/>
+            <declare name="tempScore" type="Real" array="False" size=""/>
+            <for variable="i" start="0" end="count - 2" direction="inc" step="1">
+                <for variable="j" start="0" end="count - 2 - i" direction="inc" step="1">
+                    <if expression="scores[j] &lt; scores[j + 1]">
+                        <then>
+                            <assign variable="tempScore" expression="scores[j]"/>
+                            <assign variable="scores[j]" expression="scores[j + 1]"/>
+                            <assign variable="scores[j + 1]" expression="tempScore"/>
+                            <assign variable="tempId" expression="ids[j]"/>
+                            <assign variable="ids[j]" expression="ids[j + 1]"/>
+                            <assign variable="ids[j + 1]" expression="tempId"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
