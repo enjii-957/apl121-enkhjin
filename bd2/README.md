@@ -1,7 +1,7 @@
 # APL121 — Бие даалт №2: Оюутны дүнгийн систем
 
-**Оюутан:** _[ Н.Энхжин, 1-12]_ · **Бичлэгийн холбоос:** _[cd /mnt/c/dev
-./grades]_
+**Оюутан:** _[ Н.Энхжин, 1-12]_ · **Бичлэгийн холбоос:** _[[cd /mnt/c/dev
+./grades](https://drive.google.com/file/d/1metPHP9fHszuxJiiwybrNroWdxwG058P/view?usp=sharing)]_
  **GitHub Repositories:** [apl121-enkhjin](https://github.com/enjii-957/apl121-enkhjin)
 ## 1. Сэдвийн сонголт ба үндэслэл
 * **Сонгосон сэдэв:** №9 — Оюутны дүнгийн систем
